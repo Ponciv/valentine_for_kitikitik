@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>С Днём Святого Валентина ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="valentine-wrapper">
+        <!-- ГЛАВНАЯ КАРТОЧКА -->
+        <div class="card">
+            <div class="title">
+                <span> <img src="img/serdechki.png" alt="serdechki" style="width: 60px;"> </span> 14 Февраля <span> <img src="img/serdechki.png" alt="serdechki" style="width: 60px;"> </span>
+            </div>
+            
+            <!-- АНИМИРОВАННЫЕ СЕРДЦА -->
+            <div class="heart-container">
+                <span class="floating-heart"> <img src="img/цветок2.png" alt="serdechki"> </span>
+                <span class="floating-heart"><img src="img/cat.png"> </span>
+                <span class="floating-heart"> <img src="img/цветок2.png" alt="serdechki"> </span>
+            </div>
+
+            <div class="message">
+                <span> <img src="img/canva.png" style="width: 60px;"> </span><br>
+                С днём всех влюблённых,<br> <span style="font-weight: 800; color: #bb2b4b;">моя любими сладки кися</span>! 
+            </div>
+            
+
+            <div class="poetry">
+                Ты самая лучшая, самая прекрасная, самая красивая, самая невероятная
+            </div>
+
+            <button class="valentine-button" id="surpriseBtn">
+                <span>❤️</span> Открыть секретик <span>❤️</span>
+            </button>
+
+            <!-- СКРЫТОЕ СООБЩЕНИЕ (появится после нажатия) -->
+            <div id="hiddenMessage" style="max-height:0; opacity:0; overflow:hidden; transition: all 0.5s ease; width: 100%;">
+                <div style="background: #fff0f3; padding: 20px; border-radius: 32px; margin-top: 16px; border: 2px solid #ffb6c1;">
+                    <p style="font-size: 20px; font-weight: 600; color: #971c3c; margin-bottom: 6px;">Я люблю тебя!</p>
+                    <p style="font-size: 16px; color: #642834;">Очень сильно, просто безумно</p>
+
+                    <span><img src="img/hehehe.png" style="width: 200px;"></span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // Делаем валентинку интерактивной, всё для мобилок
+            const btn = document.getElementById('surpriseBtn');
+            const hiddenDiv = document.getElementById('hiddenMessage');
+            let isOpen = false;
+
+            // Функция плавного показа скрытого контента
+            function toggleSecret() {
+                if (!isOpen) {
+                    // Показываем
+                    hiddenDiv.style.maxHeight = '400px';  // достаточно для контента
+                    hiddenDiv.style.opacity = '1';
+                    hiddenDiv.style.overflow = 'visible';
+                    hiddenDiv.style.marginTop = '8px';
+                    btn.innerHTML = '<span>❤️</span> Спрятать секретик <span>❤️</span>';
+                    isOpen = true;
+                    
+                    // Небольшая вибрация (если поддерживает мобильное устройство)
+                    if (navigator.vibrate) {
+                        navigator.vibrate(15); // легкий отклик
+                    }
+                } else {
+                    // Скрываем обратно
+                    hiddenDiv.style.maxHeight = '0';
+                    hiddenDiv.style.opacity = '0';
+                    hiddenDiv.style.overflow = 'hidden';
+                    hiddenDiv.style.marginTop = '0';
+                    btn.innerHTML = '<span>❤️</span> Открыть секретик <span>❤️</span>';
+                    isOpen = false;
+                    
+                    if (navigator.vibrate) {
+                        navigator.vibrate(10);
+                    }
+                }
+            }
+
+            // Вешаем событие на кнопку
+            if (btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    toggleSecret();
+                });
+                
+                // Убираем задержку нажатия на мобильных (CSS active уже работает)
+                btn.addEventListener('touchstart', function() {
+                    // просто чтобы сработал active, ничего не делаем
+                }, { passive: true });
+            }
+            console.log("❤️ С 14 февраля! ❤️");
+        })();
+    </script>
+</body>
+</html>
